@@ -29,7 +29,8 @@ poolmath-landing/
 those pieces silently stop working.
 
 ## Before launch
-- Stats and testimonials are placeholders — real ones come from the CoWork version at merge.
+- Stats and testimonials are real: published App Store / Google Play reviews, and a download count of 400K+
+  (iOS ~296K + Google Play 100K+ as of 2026-06-21). Recheck the count in App Store Connect and Play Console.
 - Verify App Store / Google Play / "Learn More" links and the $7.99/year price (3 spots).
 - The Google Play badge is a recreation; swap in Google's official artwork.
 - Uses modern CSS (`color-mix`, `grid-template-rows` animation, `text-wrap`) — fine in
