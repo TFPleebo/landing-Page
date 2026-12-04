@@ -947,7 +947,7 @@ body { margin: 0; background: #f7f8fa; }
 
 .pm-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-bottom: 30px;
 }
@@ -1188,6 +1188,7 @@ body { margin: 0; background: #f7f8fa; }
   .pm-benefits { grid-template-columns: 1fr 1fr; }
   .pm-quotes { grid-template-columns: 1fr; }
   .pm-stats { grid-template-columns: 1fr 1fr; }
+  .pm-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pm-explorer { grid-template-columns: 1fr; padding: 32px 26px; gap: 36px; }
   .pm-stage { min-height: 480px; }
   .pm-stage::before { width: 340px; height: 340px; }
@@ -1502,37 +1503,37 @@ body { margin: 0; background: #f7f8fa; }
       <p class="pm-lede">Built on two decades of Trouble Free Pool know-how.</p>
     </div>
     <div class="pm-stats">
-      <div class="pm-stat pm-reveal"><b data-count="4.8" data-suffix="★" data-decimals="1">4.8★</b><span>Average app rating</span></div>
-      <div class="pm-stat pm-reveal" style="--pm-d: 0.05s;"><b data-count="75" data-suffix="k+">75k+</b><span>Pools managed</span></div>
-      <div class="pm-stat pm-reveal" style="--pm-d: 0.1s;"><b data-count="1" data-suffix="M+">1M+</b><span>Tests logged</span></div>
-      <div class="pm-stat pm-reveal" style="--pm-d: 0.15s;"><b data-count="2007" data-plain="1">2007</b><span>TFP founded</span></div>
+      <div class="pm-stat pm-reveal"><b data-count="400" data-suffix="K+">400K+</b><span>Downloads across iOS &amp; Android</span></div>
+      <div class="pm-stat pm-reveal" style="--pm-d: 0.05s;"><b data-plain="1">Free</b><span>To download &amp; use</span></div>
+      <div class="pm-stat pm-reveal" style="--pm-d: 0.1s;"><b data-count="2007" data-plain="1">2007</b><span>TFP founded</span></div>
     </div>
     <div class="pm-quotes">
       <figure class="pm-quote pm-reveal" style="margin:0;">
         <div class="pm-quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"I finally understand my pool chemistry. PoolMath tells me what to add and why — no more standing in the chemical aisle guessing."</p>
+        <p>&ldquo;My first year I bought endless amounts of stuff to open the swamp of a pool&mdash;easily $500+. Now it&rsquo;s several jugs of chlorine bleach to open and close, and it&rsquo;s done for $75.&rdquo;</p>
         <footer>
-          <span class="pm-quote-avatar">SM</span>
-          <span><cite>Sarah M.</cite><small>First-season pool owner</small></span>
+          <span class="pm-quote-avatar">AJ</span>
+          <span><cite>AntiAdJB</cite><small>App&nbsp;Store review</small></span>
         </footer>
       </figure>
       <figure class="pm-quote pm-reveal" style="--pm-d: 0.08s; margin:0;">
         <div class="pm-quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"I was spending hundreds a year on chemicals I didn't need. Now I buy liquid chlorine and the basics — that's it. The app paid for itself in a month."</p>
+        <p>&ldquo;I have maintained a crystal clear pool throughout the summer&mdash;and I can now definitively see where the local pool store sold me a bill of goods.&rdquo;</p>
         <footer>
-          <span class="pm-quote-avatar">DR</span>
-          <span><cite>Dave R.</cite><small>Pool owner, 8 years</small></span>
+          <span class="pm-quote-avatar">MA</span>
+          <span><cite>matasoj</cite><small>App&nbsp;Store review</small></span>
         </footer>
       </figure>
       <figure class="pm-quote pm-reveal" style="--pm-d: 0.16s; margin:0;">
         <div class="pm-quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"Two summers without a single algae bloom. I test, log it, follow the numbers. My water has never looked this clear, this consistently."</p>
+        <p>&ldquo;Just like its name, it does your pool math for you, making maintenance super easy. The free version is all I need.&rdquo;</p>
         <footer>
-          <span class="pm-quote-avatar">KT</span>
-          <span><cite>Karen T.</cite><small>TFP member since 2019</small></span>
+          <span class="pm-quote-avatar">MT</span>
+          <span><cite>M T</cite><small>Google&nbsp;Play review</small></span>
         </footer>
       </figure>
     </div>
+    <!-- Sourcing: Downloads = iOS App Store Connect (~296K first-time downloads) + Google Play (100K+) as of 2026-06-21, stated as 400K+. Quotes are real published App Store / Google Play reviews, lightly trimmed. -->
   </section>
 
   <!-- ============ SECTION 7 — PREMIUM ============ -->
