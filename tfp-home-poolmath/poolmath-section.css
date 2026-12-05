@@ -18,6 +18,7 @@
   width: 30%;
   min-width: 290px;
   padding-top: 32px;
+  padding-bottom: 48px; /* keeps the badges clear of the bottom wave */
 }
 
 .tfp_section--poolMath .tfp_homePoolMath__content h2 {
@@ -123,6 +124,7 @@
   .tfp_section--poolMath .tfp_homePoolMath__content {
     width: 100%;
     padding-top: 0;
+    padding-bottom: 16px;
   }
 }
 
