@@ -34,7 +34,7 @@ The store badges keep using the theme's existing `googleplay.png` and `applestor
 
 | Badge | Link | Tracking |
 |---|---|---|
-| Google Play | `play.google.com/store/apps/details?id=com.troublefreepool.poolmath&referrer=…` | Play Console install referrer: `utm_source=troublefreepool.com`, `utm_medium=website`, `utm_campaign=tfp-home` |
+| Google Play | `play.google.com/store/apps/details?id=com.troublefreepool.poolmath` | none for now (Android tracking on hold) |
 | App Store | `apps.apple.com/app/apple-store/id1228819359?pt=118428848&ct=tfp-home&mt=8` | App Store Connect campaign `tfp-home` (the landing page uses `landing`) |
 | Web Browser | `https://web.poolmath.app` | none |
 
