@@ -8,6 +8,80 @@
    wp-content/themes/tfp2026/assets/css/tfp2026.css with this file's contents.
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Background: "We do the math" graph paper
+   A dark navy panel with a faint grid, a dashed target-range band and a
+   glowing trend line in the app's purple, like the charts in PoolMath.
+   It sits in .tfp_homePoolMath__bg, which also fills the curved wave at the
+   top of the section, so the wave and the panel are one surface. Pure CSS,
+   no image files.
+   -------------------------------------------------------------------------- */
+
+.tfp_section.tfp_section--poolMath {
+  background-color: #182754; /* fallback under the panel */
+  isolation: isolate;        /* keeps the panel behind the content but in front of the page */
+}
+
+/* The theme's top wave is a flat blue shape; the panel draws it instead. */
+.tfp_section.tfp_section--poolMath::before {
+  background-color: transparent;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -50px; /* reaches up into the 50px top wave */
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 36px 36px,
+    radial-gradient(60% 80% at 75% 40%, rgba(150, 90, 230, 0.28), transparent 65%),
+    linear-gradient(160deg, #15224a 0%, #1b2d5e 55%, #121c3d 100%);
+  /* Top 51px: the theme's wave shape. Below: solid. */
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 113' preserveAspectRatio='none'%3E%3Cpath d='M0 0L0 113L1440 113L1440 73.44L1439.82 73.43L1439.81 62.86L1236.73 31.74C1087.11 10.38 935.38 8.13 785.19 25.04L664.9 38.59C521.93 54.69 377.51 52.93 234.97 33.34L0 0z'/%3E%3C/svg%3E") top / 100% 51px no-repeat,
+    linear-gradient(#000 0 0) 0 50px / 100% calc(100% - 50px) no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 113' preserveAspectRatio='none'%3E%3Cpath d='M0 0L0 113L1440 113L1440 73.44L1439.82 73.43L1439.81 62.86L1236.73 31.74C1087.11 10.38 935.38 8.13 785.19 25.04L664.9 38.59C521.93 54.69 377.51 52.93 234.97 33.34L0 0z'/%3E%3C/svg%3E") top / 100% 51px no-repeat,
+    linear-gradient(#000 0 0) 0 50px / 100% calc(100% - 50px) no-repeat;
+}
+
+/* Target-range band, like the shaded ideal range on the app's charts */
+.tfp_section--poolMath .tfp_homePoolMath__bg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 20%;
+  background: rgba(213, 140, 255, 0.10);
+  border-top: 1px dashed rgba(213, 140, 255, 0.35);
+  border-bottom: 1px dashed rgba(213, 140, 255, 0.35);
+}
+
+/* Trend line with test points */
+.tfp_section--poolMath .tfp_homePoolMath__bg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 85%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 500' preserveAspectRatio='xMidYMid slice'%3E%3Cpolyline fill='none' stroke='%23d58cff' stroke-opacity='.55' stroke-width='3' stroke-linejoin='round' points='0,330 90,318 180,342 270,300 360,312 450,270 540,288 630,250 720,262 810,226 900,240 990,206 1080,222 1170,190 1260,204 1350,176 1440,184'/%3E%3Cg fill='%23efd2ff' fill-opacity='.7'%3E%3Ccircle cx='90' cy='318' r='5'/%3E%3Ccircle cx='270' cy='300' r='5'/%3E%3Ccircle cx='450' cy='270' r='5'/%3E%3Ccircle cx='630' cy='250' r='5'/%3E%3Ccircle cx='810' cy='226' r='5'/%3E%3Ccircle cx='990' cy='206' r='5'/%3E%3Ccircle cx='1170' cy='190' r='5'/%3E%3Ccircle cx='1350' cy='176' r='5'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+  filter: drop-shadow(0 0 6px rgba(213, 140, 255, 0.6));
+}
+
+/* Keep the band and line faint behind the text, full strength behind the phones */
+.tfp_section--poolMath .tfp_homePoolMath__bg::before,
+.tfp_section--poolMath .tfp_homePoolMath__bg::after {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 30%, #000 45%);
+          mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 30%, #000 45%);
+}
+
 .tfp_section--poolMath .tfp_section__inner {
   display: flex;
   gap: 16px;
@@ -137,6 +211,18 @@
     width: 100%;
     padding-top: 0;
     padding-bottom: 16px;
+  }
+
+  /* Stacked layout: text on top, phones below, so fade top-to-bottom instead */
+  .tfp_section--poolMath .tfp_homePoolMath__bg::before {
+    top: 52%;
+    height: 14%;
+  }
+
+  .tfp_section--poolMath .tfp_homePoolMath__bg::before,
+  .tfp_section--poolMath .tfp_homePoolMath__bg::after {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 40%, #000 60%);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 40%, #000 60%);
   }
 }
 
