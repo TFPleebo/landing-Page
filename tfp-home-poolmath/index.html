@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: TFP homepage PoolMath section</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  PREVIEW ONLY. This page is not handed off.
+  The "site stand-in" styles below copy what the tfp2026 theme already
+  provides on troublefreepool.com (colors, font, the shared section and wave
+  classes), so the PoolMath block looks the same here as on the live homepage.
+  The handoff files are poolmath-section.html and poolmath-section.css.
+-->
+<style>
+  /* ---- Site stand-in: theme variables and base type (from the live site) ---- */
+  :root {
+    --theme-palette-color-1: #3D73C4;
+    --theme-palette-color-2: #00B2AB;
+    --theme-palette-color-3: rgba(0, 0, 0, 0.6);
+    --theme-palette-color-5: #E5E6EB;
+    --theme-palette-color-7: #FFFFFF;
+    --theme-normal-container-max-width: 1290px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Rubik, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--theme-palette-color-3);
+    background: var(--theme-palette-color-7);
+  }
+  h2 { font-weight: 500; line-height: 1.5; margin: 0 0 17.2px; }
+  p { margin: 0 0 0.8em; }
+  ul { margin: 0 0 0.8em; padding-left: 40px; }
+  img { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
+
+  /* ---- Site stand-in: shared section classes (used by other sections too) ---- */
+  .tfp_section { padding: 0 16px 48px; }
+  .tfp_section--hasWaves {
+    padding: 16px; margin: 48px 0;
+    background-color: var(--theme-palette-color-1);
+    position: relative; min-height: 100px;
+  }
+  .tfp_section--hasWaves h1, .tfp_section--hasWaves h2, .tfp_section--hasWaves h3 { color: #fff; }
+  .tfp_section--hasWaves p, .tfp_section--hasWaves ul { color: rgba(255, 255, 255, 0.6); }
+  .tfp_section--hasWaves::before, .tfp_section--hasWaves::after {
+    content: ""; display: block; position: absolute; left: 0; right: 0; width: 100%; height: 51px;
+    -webkit-mask-image: var(--wave); mask-image: var(--wave);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  }
+  .tfp_section--hasWaves::before { top: -50px; background-color: var(--theme-palette-color-1); }
+  .tfp_section--hasWaves::after { bottom: -1px; background-color: var(--theme-palette-color-7); }
+  :root {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 113' preserveAspectRatio='none'%3E%3Cpath d='M0 0L0 113L1440 113L1440 73.44L1439.82 73.43L1439.81 62.86L1236.73 31.74C1087.11 10.38 935.38 8.13 785.19 25.04L664.9 38.59C521.93 54.69 377.51 52.93 234.97 33.34L0 0z'/%3E%3C/svg%3E");
+  }
+  .tfp_section__inner { width: 100%; max-width: var(--theme-normal-container-max-width); margin: auto; }
+
+  /* ---- Preview chrome ---- */
+  .preview-note {
+    max-width: 1290px; margin: 24px auto 72px; padding: 12px 16px;
+    font-size: 14px; color: #555; background: #f2f5f7; border-radius: 8px;
+  }
+  .preview-spacer { height: 40px; }
+</style>
+
+<!-- The section's own styles: this file is the handoff CSS -->
+<link rel="stylesheet" href="poolmath-section.css">
+</head>
+<body>
+
+<div class="preview-note">
+  <strong>Preview of the TFP homepage PoolMath section.</strong>
+  The block below is loaded from <code>poolmath-section.html</code> and styled by
+  <code>poolmath-section.css</code>. Resize the window to check tablet (980px) and phone (640px) layouts.
+</div>
+
+<div id="poolmath-slot">Loading…</div>
+<div class="preview-spacer"></div>
+
+<script>
+  // Load the handoff HTML so the preview can never drift from it.
+  // Images: a file under tfp-home-poolmath/assets/ wins (for new art we have
+  // not uploaded to WordPress yet); otherwise the live troublefreepool.com copy.
+  var THEME_IMG = '/blog/wp-content/themes/tfp2026/assets/img/';
+  fetch('poolmath-section.html', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (html) {
+      var slot = document.getElementById('poolmath-slot');
+      slot.innerHTML = html;
+      slot.querySelectorAll('img').forEach(function (img) {
+        var src = img.getAttribute('src') || '';
+        if (src.indexOf('/blog/') !== 0) return;
+        var live = 'https://www.troublefreepool.com' + src;
+        if (src.indexOf(THEME_IMG) === 0) {
+          img.onerror = function () { img.onerror = null; img.src = live; };
+          img.src = 'assets/' + src.slice(THEME_IMG.length);
+        } else {
+          img.src = live;
+        }
+      });
+    })
+    .catch(function () {
+      document.getElementById('poolmath-slot').innerHTML =
+        '<p style="max-width:1290px;margin:auto;padding:16px">Could not load poolmath-section.html. ' +
+        'Open this page from GitHub Pages or a local web server, not as a file.</p>';
+    });
+</script>
+</body>
+</html>

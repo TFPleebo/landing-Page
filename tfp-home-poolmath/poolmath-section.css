@@ -1,0 +1,145 @@
+/* ==========================================================================
+   TFP homepage: PoolMath section
+   These are the only rules in the tfp2026 theme's tfp2026.css that style the
+   PoolMath block. Every selector is scoped to .tfp_section--poolMath, so
+   changing them affects nothing else on the site.
+
+   To hand off: replace the matching .tfp_section--poolMath rules in
+   wp-content/themes/tfp2026/assets/css/tfp2026.css with this file's contents.
+   ========================================================================== */
+
+.tfp_section--poolMath .tfp_section__inner {
+  display: flex;
+  gap: 16px;
+  flex-flow: wrap;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content {
+  width: 30%;
+  min-width: 290px;
+  padding-top: 32px;
+  padding-bottom: 48px; /* keeps the badges clear of the bottom wave */
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content h2 {
+  font-size: 24px;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content .tfp_homePoolMath__heading {
+  background: #fff;
+  border-radius: 16px;
+  display: inline-block;
+  padding: 4px 16px;
+  color: var(--theme-palette-color-1);
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__screens {
+  flex-grow: 1;
+  display: flex;
+  gap: 16px;
+  text-align: center;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: -16px; /* sit on the section's bottom edge, under the wave */
+}
+
+/* Phone frame around each screenshot. The bottom is left open so the
+   section's bottom wave runs across the phones, as on the old artwork. */
+.tfp_section--poolMath .tfp_homePoolMath__phone {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 280px;
+  height: 400px;
+  padding: 8px 8px 0;
+  background: #0d1424;
+  border-radius: 36px 36px 0 0;
+  overflow: hidden;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 28px 28px 0 0;
+}
+
+.tfp_section--poolMath .tfp_appButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.tfp_section--poolMath .tfp_appButtons a {
+  display: inline-block;
+  line-height: 0;
+}
+
+/* Web-app badge, drawn to match the 135x40 App Store / Google Play badges */
+.tfp_section--poolMath .tfp_appButtons a.tfp_webBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px 0 9px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #a6a6a6;
+  border-radius: 6px;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.tfp_section--poolMath .tfp_webBadge svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.tfp_section--poolMath .tfp_webBadge small {
+  display: block;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tfp_section--poolMath .tfp_webBadge b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tfp_section--poolMath .tfp_appButtons a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 980px) {
+  .tfp_section--poolMath .tfp_homePoolMath__content {
+    width: 100%;
+    padding-top: 0;
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tfp_section--poolMath .tfp_homePoolMath__phone {
+    height: 220px;
+    padding: 6px 6px 0;
+    border-radius: 26px 26px 0 0;
+  }
+
+  .tfp_section--poolMath .tfp_homePoolMath__phone img {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .tfp_section--poolMath .tfp_homePoolMath__phone:nth-child(3) {
+    display: none;
+  }
+}
