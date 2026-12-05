@@ -38,6 +38,14 @@ The store badges keep using the theme's existing `googleplay.png` and `applestor
 | App Store | `apps.apple.com/app/apple-store/id1228819359?pt=118428848&ct=tfp-home&mt=8` | App Store Connect campaign `tfp-home` (the landing page uses `landing`) |
 | Web Browser | `https://web.poolmath.app` | none |
 
+### Background
+
+The section has its own "We do the math" background: dark navy graph paper with a dashed
+target-range band and a glowing purple trend line. It is drawn entirely in CSS (no image files) in
+an empty `<div class="tfp_homePoolMath__bg">` at the top of the markup. That layer also fills the
+curved wave above the section, so `poolmath-section.css` makes the theme's flat-blue top wave
+transparent for this section only (`.tfp_section.tfp_section--poolMath::before`).
+
 ## What not to touch
 
 The section also uses three shared theme classes: `tfp_section`, `tfp_section--hasWaves` and
