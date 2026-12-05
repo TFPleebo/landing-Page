@@ -25,6 +25,18 @@
   font-size: 24px;
 }
 
+/* Full white text, as on the Pool School / Forum / Wiki cards. The shared
+   .tfp_section--hasWaves rule makes it 60% white, which is only 2.7:1 on
+   this blue; full white is 4.7:1 and passes WCAG AA. */
+.tfp_section--poolMath .tfp_homePoolMath__content p,
+.tfp_section--poolMath .tfp_homePoolMath__content ul {
+  color: #fff;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content > p:first-child {
+  font-weight: 500;
+}
+
 .tfp_section--poolMath .tfp_homePoolMath__content .tfp_homePoolMath__heading {
   background: #fff;
   border-radius: 16px;
