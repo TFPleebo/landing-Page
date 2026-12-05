@@ -18,6 +18,26 @@ so `git diff` against that commit shows every change made since.
 
 Preview: https://tfpleebo.github.io/landing-Page/tfp-home-poolmath/
 
+## Handoff checklist
+
+1. **Upload the new screenshots** from `assets/PM2026/` to
+   `wp-content/themes/tfp2026/assets/img/PM2026/`:
+   `overview.webp`, `free-chlorine.webp`, `summary.webp`.
+   The old `PoolMath1.png`, `PoolMath2.png` and `PoolMath3.png` are no longer used.
+2. **Replace the section markup** in the homepage template with `poolmath-section.html`.
+3. **Replace the `.tfp_section--poolMath` rules** in `tfp2026.css` with `poolmath-section.css`.
+4. **Check the live homepage** at desktop, tablet and phone widths, and click all three badges.
+
+The store badges keep using the theme's existing `googleplay.png` and `applestore.png`.
+
+### Links in this section
+
+| Badge | Link | Tracking |
+|---|---|---|
+| Google Play | `play.google.com/store/apps/details?id=com.troublefreepool.poolmath&referrer=…` | Play Console install referrer: `utm_source=troublefreepool.com`, `utm_medium=website`, `utm_campaign=tfp-home` |
+| App Store | `apps.apple.com/app/apple-store/id1228819359?pt=118428848&ct=tfp-home&mt=8` | App Store Connect campaign `tfp-home` (the landing page uses `landing`) |
+| Web Browser | `https://web.poolmath.app` | none |
+
 ## What not to touch
 
 The section also uses three shared theme classes: `tfp_section`, `tfp_section--hasWaves` and
