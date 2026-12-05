@@ -1,0 +1,73 @@
+/* ==========================================================================
+   TFP homepage: PoolMath section
+   These are the only rules in the tfp2026 theme's tfp2026.css that style the
+   PoolMath block. Every selector is scoped to .tfp_section--poolMath, so
+   changing them affects nothing else on the site.
+
+   To hand off: replace the matching .tfp_section--poolMath rules in
+   wp-content/themes/tfp2026/assets/css/tfp2026.css with this file's contents.
+   ========================================================================== */
+
+.tfp_section--poolMath .tfp_section__inner {
+  display: flex;
+  gap: 16px;
+  flex-flow: wrap;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content {
+  width: 30%;
+  min-width: 290px;
+  padding-top: 32px;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content h2 {
+  font-size: 24px;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__content .tfp_homePoolMath__heading {
+  background: #fff;
+  border-radius: 16px;
+  display: inline-block;
+  padding: 4px 16px;
+  color: var(--theme-palette-color-1);
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__screens {
+  flex-grow: 1;
+  display: flex;
+  gap: 16px;
+  text-align: center;
+  justify-content: center;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__screens img {
+  max-height: 400px;
+  object-fit: cover;
+  object-position: center top;
+  flex-grow: 1;
+  width: 29%;
+}
+
+.tfp_section--poolMath .tfp_appButtons {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 980px) {
+  .tfp_section--poolMath .tfp_homePoolMath__content {
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .tfp_section--poolMath .tfp_homePoolMath__screens img {
+    width: 40%;
+    flex-grow: 1;
+    max-height: 220px;
+  }
+
+  .tfp_section--poolMath .tfp_homePoolMath__screens img:nth-child(3) {
+    display: none;
+  }
+}
