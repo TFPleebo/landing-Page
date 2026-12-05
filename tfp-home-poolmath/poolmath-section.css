@@ -38,14 +38,31 @@
   gap: 16px;
   text-align: center;
   justify-content: center;
+  align-items: flex-end;
+  margin-bottom: -16px; /* sit on the section's bottom edge, under the wave */
 }
 
-.tfp_section--poolMath .tfp_homePoolMath__screens img {
-  max-height: 400px;
+/* Phone frame around each screenshot. The bottom is left open so the
+   section's bottom wave runs across the phones, as on the old artwork. */
+.tfp_section--poolMath .tfp_homePoolMath__phone {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 280px;
+  height: 400px;
+  padding: 8px 8px 0;
+  background: #0d1424;
+  border-radius: 36px 36px 0 0;
+  overflow: hidden;
+}
+
+.tfp_section--poolMath .tfp_homePoolMath__phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
-  flex-grow: 1;
-  width: 29%;
+  border-radius: 28px 28px 0 0;
 }
 
 .tfp_section--poolMath .tfp_appButtons {
@@ -61,13 +78,17 @@
 }
 
 @media (max-width: 640px) {
-  .tfp_section--poolMath .tfp_homePoolMath__screens img {
-    width: 40%;
-    flex-grow: 1;
-    max-height: 220px;
+  .tfp_section--poolMath .tfp_homePoolMath__phone {
+    height: 220px;
+    padding: 6px 6px 0;
+    border-radius: 26px 26px 0 0;
   }
 
-  .tfp_section--poolMath .tfp_homePoolMath__screens img:nth-child(3) {
+  .tfp_section--poolMath .tfp_homePoolMath__phone img {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .tfp_section--poolMath .tfp_homePoolMath__phone:nth-child(3) {
     display: none;
   }
 }
